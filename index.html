@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shape Builder by SWC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1>Shape Builder <span class="by">by SWC</span></h1>
+      <div class="actions">
+        <button id="btn-download-svg" class="btn">Download SVG</button>
+        <button id="btn-download-png" class="btn">Download PNG</button>
+        <button id="btn-random" class="btn alt">Randomise</button>
+        <button id="btn-clear" class="btn ghost">Clear</button>
+      </div>
+    </header>
+
+    <section class="controls">
+      <div class="prompt-card">
+        <label for="prompt">Describe a shape</label>
+        <textarea id="prompt" rows="3" placeholder="Examples: circle radius 80 at 200 150 bluish glow
+rounded rectangle width 240 height 120 at 200 160 radius 24 pink outline 4
+five pointed star radius 100 inner 40 at centre deep purple"></textarea>
+        <div class="prompt-actions">
+          <button id="btn-generate" class="btn primary">Generate</button>
+          <button id="btn-variants" class="btn alt">Suggest similar</button>
+        </div>
+      </div>
+
+      <div class="param-card">
+        <h2>Fine tune</h2>
+        <div class="grid">
+          <label>X <input id="inp-x" type="number" value="200"></label>
+          <label>Y <input id="inp-y" type="number" value="160"></label>
+          <label>Width <input id="inp-w" type="number" value="180"></label>
+          <label>Height <input id="inp-h" type="number" value="120"></label>
+          <label>Radius <input id="inp-r" type="number" value="60"></label>
+          <label>Rotation <input id="inp-rot" type="number" value="0"></label>
+          <label>Stroke <input id="inp-stroke" type="number" value="2"></label>
+          <label>Opacity <input id="inp-opacity" type="number" value="1" step="0.1" min="0" max="1"></label>
+          <label>Blur <input id="inp-blur" type="number" value="8" min="0"></label>
+          <label>Colour <input id="inp-colour" type="text" value="#9d7bff"></label>
+          <label>Fill <select id="inp-fill">
+            <option value="solid" selected>Solid</option>
+            <option value="gradient">Radial gradient</option>
+            <option value="none">None</option>
+          </select></label>
+          <label>Type <select id="inp-type">
+            <option value="circle">Circle</option>
+            <option value="ellipse">Ellipse</option>
+            <option value="rect" selected>Rectangle</option>
+            <option value="roundrect">Rounded Rectangle</option>
+            <option value="triangle">Triangle</option>
+            <option value="polygon">Polygon</option>
+            <option value="star">Star</option>
+            <option value="heart">Heart</option>
+            <option value="blob">Blob</option>
+            <option value="line">Line</option>
+          </select></label>
+          <label>Sides <input id="inp-sides" type="number" value="6" min="3" max="24"></label>
+          <label>Inner <input id="inp-inner" type="number" value="40" min="0"></label>
+        </div>
+        <button id="btn-apply" class="btn">Apply to current</button>
+      </div>
+    </section>
+
+    <main class="stage">
+      <div class="canvas-wrap">
+        <svg id="svg" width="800" height="500" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="softGlow">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur"/>
+              <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <rect width="100%" height="100%" rx="24" class="backdrop" />
+          <g id="scene"></g>
+        </svg>
+      </div>
+
+      <aside class="variants">
+        <h3>Similar shapes</h3>
+        <div id="variant-list" class="variant-list"></div>
+      </aside>
+    </main>
+
+    <footer class="foot">
+      <p>Tip: you can type natural phrases like “big pink circle at left with soft blur” or “star five points deep blue centre”.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
