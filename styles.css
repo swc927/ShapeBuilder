@@ -126,3 +126,15 @@ svg .backdrop {
 .btn.ghost { background: transparent; }
 
 .foot { margin: 16px 0; opacity: 0.8; text-align: center; }
+
+@media screen and (max-width: 760px) {
+  .controls, .stage { grid-template-columns: minmax(0, 1fr); }
+  .topbar, .actions, .buttons, .row, .hero, .hero_actions, .stage-controls, .prompt-actions, .pillset { flex-wrap: wrap; }
+  .panel, .stage, .card, .controls, .field, .hero_actions, .stage-wrap, .slide-body, input, select, textarea, button {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  button { white-space: normal; overflow-wrap: anywhere; }
+  .param-card .grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}

@@ -22,3 +22,7 @@ Open `index.html` in a browser. No build step required.
 
 ## Licence
 MIT
+
+## Tool update
+
+Centre the current shape on the drawing area using the SVG view box.

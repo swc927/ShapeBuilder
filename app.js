@@ -503,3 +503,16 @@ function bind(){
 
 bind();
 randomise(); // initial fun
+
+// Centre shape
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const box = document.querySelector('svg[viewBox]')?.viewBox.baseVal;
+    if (!box) return;
+    field('inp-x').value = Math.round(box.x + box.width / 2);
+    field('inp-y').value = Math.round(box.y + box.height / 2);
+    field('btn-apply').click();
+  });
+})();
